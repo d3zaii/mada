@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BARJEEL ATELIER — Architecture & Spatial Interiors | Dubai</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Display) & Plus Jakarta Sans (Body & UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN for rapid responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration extending editorial tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            warmWhite: '#FAF8F5',
+            sandSoft: '#EAE3D7',
+            sandDeep: '#D8CEBE',
+            bronze: '#A68A64',
+            bronzeDark: '#876C49',
+            charcoal: '#1A1918',
+            charcoalSoft: '#2E2C29',
+            stoneMuted: '#6E6A63'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          },
+          letterSpacing: {
+            editorial: '0.22em',
+            wideLabel: '0.16em'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       BARJEEL ATELIER — EDITORIAL DESIGN SYSTEM & CUSTOM STYLES
+       ========================================================================== */
+    :root {
+      --bg-warm-white: #FAF8F5;
+      --bg-sand-soft: #EAE3D7;
+      --bg-sand-deep: #D8CEBE;
+      --accent-bronze: #A68A64;
+      --accent-bronze-dark: #876C49;
+      --ink-charcoal: #1A1918;
+      --ink-muted: #6E6A63;
+      --hairline: rgba(26, 25, 24, 0.12);
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-warm-white);
+      color: var(--ink-charcoal);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-warm-white);
+      color: var(--ink-charcoal);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Typography Helpers */
+    .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Subtle architectural grid overlay for hero / editorial framing */
+    .architectural-hairline-x {
+      border-color: var(--hairline);
+    }
+
+    /* Header transition state */
+    #site-header {
+      transition: background-color 0.45s var(--ease-editorial),
+                  backdrop-filter 0.45s var(--ease-editorial),
+                  border-color 0.45s var(--ease-editorial),
+                  padding 0.45s var(--ease-editorial);
+    }
+
+    #site-header.scrolled {
+      background-color: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(26, 25, 24, 0.1);
+    }
+
+    /* Underline link animation */
+    .editorial-link {
+      position: relative;
+      display: inline-block;
+    }
+
+    .editorial-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1px;
+      background-color: currentColor;
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.4s var(--ease-editorial);
+    }
+
+    .editorial-link:hover::after,
+    .editorial-link.active::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    /* Scroll reveal animations */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease-editorial), transform 0.85s var(--ease-editorial);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Slow Ken Burns motion on hero photograph */
+    @keyframes subtleDrift {
+      0% {
+        transform: scale(1.02) translate3d(0, 0, 0);
+      }
+      50% {
+        transform: scale(1.07) translate3d(-1%, -1%, 0);
+      }
+      100% {
+        transform: scale(1.02) translate3d(0, 0, 0);
+      }
+    }
+
+    .hero-ken-burns {
+      animation: subtleDrift 24s ease-in-out infinite;
+    }
+
+    /* Project card image hover zoom */
+    .project-card .project-img {
+      transition: transform 0.9s var(--ease-editorial), filter 0.7s var(--ease-editorial);
+    }
+
+    .project-card:hover .project-img {
+      transform: scale(1.05);
+    }
+
+    .project-card .project-overlay {
+      transition: opacity 0.5s var(--ease-editorial);
+    }
+
+    .project-card:hover .project-overlay {
+      opacity: 1;
+    }
+
+    /* Filter button active state */
+    .filter-btn {
+      transition: all 0.35s var(--ease-editorial);
+    }
+
+    .filter-btn.active {
+      background-color: #1A1918;
+      color: #FAF8F5;
+      border-color: #1A1918;
+    }
+
+    /* Service card hover accent */
+    .service-card {
+      transition: transform 0.5s var(--ease-editorial), border-color 0.4s ease, background-color 0.4s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: #A68A64;
+    }
+
+    /* Mobile drawer transition */
+    #mobile-drawer {
+      transition: transform 0.5s var(--ease-editorial), opacity 0.4s ease;
+    }
+
+    #mobile-drawer.closed {
+      transform: translateX(100%);
+      pointer-events: none;
+    }
+
+    #mobile-drawer.open {
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    /* Modal fade transition */
+    #project-modal {
+      transition: opacity 0.35s var(--ease-editorial), visibility 0.35s ease;
+    }
+
+    #project-modal.hidden-modal {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #project-modal.visible-modal {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #project-modal .modal-panel {
+      transition: transform 0.45s var(--ease-editorial), opacity 0.4s ease;
+    }
+
+    #project-modal.hidden-modal .modal-panel {
+      transform: translateY(20px) scale(0.985);
+      opacity: 0;
+    }
+
+    #project-modal.visible-modal .modal-panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Custom scrollbar for refined editorial feel */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D8CEBE;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A68A64;
+    }
+
+    /* Respect reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-ken-burns {
+        animation: none;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      * {
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-warmWhite text-charcoal font-body selection:bg-sandSoft selection:text-charcoal">
+
+  <!-- ========================================================================
+       1. NAVIGATION HEADER (Transparent over Hero -> Frosted Warm White on Scroll)
+       ======================================================================== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 py-5 px-6 sm:px-10 lg:px-16 text-warmWhite">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#home" aria-label="Barjeel Atelier Home" class="group flex flex-col leading-none focus:outline-none">
+        <span class="font-display text-2xl sm:text-[28px] tracking-[0.18em] font-medium uppercase">
+          Barjeel Atelier
+        </span>
+        <span class="text-[9px] uppercase tracking-[0.28em] opacity-75 mt-1">
+          Architecture &amp; Interiors · Dubai
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center space-x-8 lg:space-x-10 text-xs uppercase tracking-wideLabel font-medium">
+        <a href="#about" class="nav-link editorial-link py-1">About</a>
+        <a href="#projects" class="nav-link editorial-link py-1">Projects</a>
+        <a href="#services" class="nav-link editorial-link py-1">Services</a>
+        <a href="#contact" class="nav-link editorial-link py-1">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA Button -->
+      <div class="hidden md:block">
+        <a
+          href="#contact"
+          data-prefill-type="Private Consultation"
+          class="prefill-trigger inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-current text-[11px] uppercase tracking-wideLabel font-medium hover:bg-bronze hover:border-bronze hover:text-warmWhite transition-all duration-300"
+        >
+          <span>Inquire</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        id="mobile-menu-open"
+        type="button"
+        aria-label="Open Navigation Menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-current/30 hover:border-bronze transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5m-16.5 4.5h16.5" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MOBILE SLIDE-OVER NAVIGATION DRAWER
+       ======================================================================== -->
+  <div
+    id="mobile-backdrop"
+    class="fixed inset-0 z-40 bg-charcoal/50 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"
+  ></div>
+
+  <aside
+    id="mobile-drawer"
+    aria-label="Mobile Navigation"
+    class="closed fixed top-0 right-0 bottom-0 z-50 w-full max-w-sm bg-warmWhite text-charcoal p-8 flex flex-col justify-between shadow-2xl md:hidden"
+  >
+    <div>
+      <div class="flex items-center justify-between pb-6 border-b border-charcoal/10">
+        <div>
+          <span class="font-display text-xl tracking-[0.16em] uppercase block">Barjeel Atelier</span>
+          <span class="text-[10px] uppercase tracking-editorial text-stoneMuted">Dubai Design District</span>
+        </div>
+        <button
+          id="mobile-menu-close"
+          type="button"
+          aria-label="Close Navigation Menu"
+          class="w-10 h-10 rounded-full border border-charcoal/15 flex items-center justify-center text-charcoal hover:bg-sandSoft transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mt-10 flex flex-col space-y-6 font-display text-3xl text-charcoal">
+        <a href="#home" class="mobile-nav-link hover:text-bronze transition-colors">Home</a>
+        <a href="#about" class="mobile-nav-link hover:text-bronze transition-colors">About Studio</a>
+        <a href="#projects" class="mobile-nav-link hover:text-bronze transition-colors">Selected Works</a>
+        <a href="#services" class="mobile-nav-link hover:text-bronze transition-colors">Services</a>
+        <a href="#contact" class="mobile-nav-link hover:text-bronze transition-colors">Contact &amp; Inquiry</a>
+      </nav>
+    </div>
+
+    <div class="pt-6 border-t border-charcoal/10 text-xs text-stoneMuted space-y-2">
+      <p class="uppercase tracking-wideLabel text-charcoal font-medium">Building 7, Suite 402</p>
+      <p>Dubai Design District (d3), Dubai, UAE</p>
+      <p class="pt-1 text-bronze font-medium">studio@barjeelatelier.ae · +971 4 550 8290</p>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ======================================================================
+         2. HERO SECTION — Desert Modernism & Spatial Craft in Dubai
+         ====================================================================== -->
+    <section id="home" class="relative min-h-screen flex items-end pb-14 sm:pb-20 pt-28 px-6 sm:px-10 lg:px-16 overflow-hidden bg-charcoal">
+      <!-- Full-Bleed Architectural Photograph -->
+      <div class="absolute inset-0 z-0 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85"
+          alt="Sunlit contemporary limestone and travertine desert residence in Dubai"
+          onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/2E2C29/EAE3D7?text=BARJEEL+ATELIER+%E2%80%94+DUBAI';"
+          class="hero-ken-burns w-full h-full object-cover object-center"
+        />
+        <!-- Multi-layered editorial scrim for crisp contrast and warmth -->
+        <div
+          class="absolute inset-0"
+          style="background: linear-gradient(180deg, rgba(26,25,24,0.42) 0%, rgba(26,25,24,0.28) 45%, rgba(26,25,24,0.78) 100%);"
+        ></div>
+      </div>
+
+      <!-- Hero Content Container -->
+      <div class="relative z-10 w-full max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div class="lg:col-span-8 text-warmWhite">
+            <p class="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-sandSoft mb-4 sm:mb-5 font-medium">
+              Architecture &amp; Spatial Interiors · Dubai, United Arab Emirates
+            </p>
+            <h1 class="font-display text-4xl sm:text-6xl lg:text-[72px] font-normal leading-[1.03] tracking-[-0.01em] text-warmWhite">
+              Sculpted by Gulf light, <br class="hidden sm:inline" />
+              grounded in <span class="italic font-normal text-sandSoft">enduring stone.</span>
+            </h1>
+          </div>
+
+          <div class="lg:col-span-4 lg:pb-1 text-warmWhite/90 space-y-6">
+            <p class="text-sm sm:text-[15px] leading-relaxed text-sandSoft/95 font-light">
+              Barjeel Atelier crafts serene residences, sky penthouses, and cultural spaces across Dubai—uniting tactile mineral palettes, quiet proportions, and climatic poise.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5">
+              <a
+                href="#projects"
+                class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-warmWhite text-charcoal text-xs uppercase tracking-wideLabel font-medium hover:bg-sandSoft transition-colors duration-300"
+              >
+                Explore Projects
+              </a>
+              <a
+                href="#contact"
+                data-prefill-type="Private Consultation"
+                class="prefill-trigger inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-warmWhite/45 text-warmWhite text-xs uppercase tracking-wideLabel font-medium hover:border-warmWhite hover:bg-warmWhite/10 transition-all duration-300"
+              >
+                Book Consultation
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Editorial Coordinates & Scroll Cue -->
+        <div class="mt-12 pt-6 border-t border-warmWhite/20 flex flex-wrap items-center justify-between gap-4 text-[11px] uppercase tracking-editorial text-warmWhite/75">
+          <span>25.1865° N, 55.2804° E · Dubai Design District</span>
+          <a href="#about" class="inline-flex items-center gap-2 hover:text-warmWhite transition-colors">
+            <span>Scroll to Practice</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. ABOUT SECTION — Studio Philosophy, Metrics & Studio Space
+         ====================================================================== -->
+    <section id="about" class="py-24 sm:py-32 px-6 sm:px-10 lg:px-16 bg-warmWhite">
+      <div class="max-w-7xl mx-auto">
+        <!-- Section Eyebrow -->
+        <div class="reveal-item flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-charcoal/12">
+          <div>
+            <span class="text-[11px] uppercase tracking-editorial text-bronze font-semibold block mb-2">
+              01 · Studio &amp; Philosophy
+            </span>
+            <h2 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] text-charcoal">
+              Quiet monumentalism for <span class="italic text-stoneMuted">modern desert living.</span>
+            </h2>
+          </div>
+          <p class="text-xs uppercase tracking-wideLabel text-stoneMuted shrink-0">
+            Established in Dubai · 2016
+          </p>
+        </div>
+
+        <!-- Editorial 2-Column Split -->
+        <div class="mt-12 lg:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <!-- Left: Studio Interior Photography -->
+          <div class="lg:col-span-6 reveal-item">
+            <div class="relative rounded-2xl overflow-hidden bg-sandSoft aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] shadow-sm">
+              <img
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"
+                alt="Minimalist architectural interior with travertine surfaces, natural light, and warm oak"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x1100/EAE3D7/1A1918?text=BARJEEL+STUDIO+D3';"
+                class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-1000"
+              />
+            </div>
+            <div class="mt-3 flex items-center justify-between text-[11px] uppercase tracking-wideLabel text-stoneMuted px-1">
+              <span>Material Library &amp; Atelier · d3</span>
+              <span>Travertine · Bronze · Lime Plaster</span>
+            </div>
+          </div>
+
+          <!-- Right: Narrative & Metrics -->
+          <div class="lg:col-span-6 space-y-6 reveal-item">
+            <p class="font-display text-2xl sm:text-3xl leading-snug text-charcoal font-normal">
+              Named in homage to the traditional Gulf wind tower, Barjeel Atelier reinterprets ancestral climate wisdom through calm, contemporary proportion.
+            </p>
+
+            <p class="text-sm sm:text-[15px] leading-relaxed text-stoneMuted">
+              Operating from Dubai Design District, our multidisciplinary team of architects, spatial designers, and material researchers works closely with private families, developers, and hospitality founders across the Emirates. Every commission begins with how sunlight moves across a plot at dawn and dusk, shaping deep loggias, shaded courtyards, and breathable interiors.
+            </p>
+
+            <p class="text-sm sm:text-[15px] leading-relaxed text-stoneMuted">
+              Rather than fleeting ornament, we favor honest geological textures—honed Roman and regional limestones, hand-troweled clay renders, patinated bronze hardware, and custom timber joinery crafted with regional artisans.
+            </p>
+
+            <!-- Studio Key Metrics Grid -->
+            <div class="pt-6 border-t border-charcoal/12 grid grid-cols-3 gap-4 sm:gap-8">
+              <div>
+                <span class="font-display text-3xl sm:text-4xl lg:text-5xl text-charcoal font-normal block">10+</span>
+                <span class="text-[11px] uppercase tracking-wideLabel text-stoneMuted mt-1 block">Years in Dubai</span>
+              </div>
+              <div>
+                <span class="font-display text-3xl sm:text-4xl lg:text-5xl text-charcoal font-normal block">68</span>
+                <span class="text-[11px] uppercase tracking-wideLabel text-stoneMuted mt-1 block">Completed Spaces</span>
+              </div>
+              <div>
+                <span class="font-display text-3xl sm:text-4xl lg:text-5xl text-bronze font-normal block">240k</span>
+                <span class="text-[11px] uppercase tracking-wideLabel text-stoneMuted mt-1 block">Sq. Ft. Designed</span>
+              </div>
+            </div>
+
+            <div class="pt-3">
+              <a
+                href="#services"
+                class="inline-flex items-center gap-3 text-xs uppercase tracking-wideLabel font-medium text-charcoal hover:text-bronze transition-colors"
+              >
+                <span>Discover Our Disciplines</span>
+                <span aria-hidden="true" class="text-bronze">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. PROJECTS SECTION — Filterable Portfolio Grid & Lightbox Modal
+         ====================================================================== -->
+    <section id="projects" class="py-24 sm:py-32 px-6 sm:px-10 lg:px-16 bg-sandSoft/65 border-y border-charcoal/10">
+      <div class="max-w-7xl mx-auto">
+        <!-- Header & Category Filters -->
+        <div class="reveal-item flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-charcoal/12">
+          <div>
+            <span class="text-[11px] uppercase tracking-editorial text-bronze font-semibold block mb-2">
+              02 · Selected Works
+            </span>
+            <h2 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] text-charcoal">
+              Architecture &amp; interiors <span class="italic text-stoneMuted">across Dubai.</span>
+            </h2>
+          </div>
+
+          <!-- Interactive Category Filter Buttons -->
+          <div id="project-filters" role="group" aria-label="Filter projects by category" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="All" class="filter-btn active px-4 py-2.5 rounded-full border border-charcoal/20 text-xs uppercase tracking-wideLabel font-medium cursor-pointer">
+              All
+            </button>
+            <button type="button" data-filter="Residential" class="filter-btn px-4 py-2.5 rounded-full border border-charcoal/20 bg-warmWhite/70 text-charcoal text-xs uppercase tracking-wideLabel font-medium hover:border-charcoal cursor-pointer">
+              Residential
+            </button>
+            <button type="button" data-filter="Penthouses" class="filter-btn px-4 py-2.5 rounded-full border border-charcoal/20 bg-warmWhite/70 text-charcoal text-xs uppercase tracking-wideLabel font-medium hover:border-charcoal cursor-pointer">
+              Penthouses
+            </button>
+            <button type="button" data-filter="Hospitality" class="filter-btn px-4 py-2.5 rounded-full border border-charcoal/20 bg-warmWhite/70 text-charcoal text-xs uppercase tracking-wideLabel font-medium hover:border-charcoal cursor-pointer">
+              Hospitality
+            </button>
+            <button type="button" data-filter="Commercial" class="filter-btn px-4 py-2.5 rounded-full border border-charcoal/20 bg-warmWhite/70 text-charcoal text-xs uppercase tracking-wideLabel font-medium hover:border-charcoal cursor-pointer">
+              Commercial
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Status Counter -->
+        <div class="mt-6 mb-8 flex items-center justify-between text-xs text-stoneMuted">
+          <p id="project-count-label" class="uppercase tracking-wideLabel">Showing 6 Curated Commissions</p>
+          <p class="hidden sm:block">Select any project card to inspect architectural dossier</p>
+        </div>
+
+        <!-- Projects Grid (Populated & Filtered via JS) -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. SERVICES SECTION — Four Core Architectural & Interior Disciplines
+         ====================================================================== -->
+    <section id="services" class="py-24 sm:py-32 px-6 sm:px-10 lg:px-16 bg-warmWhite">
+      <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="reveal-item max-w-3xl">
+          <span class="text-[11px] uppercase tracking-editorial text-bronze font-semibold block mb-2">
+            03 · Capabilities &amp; Services
+          </span>
+          <h2 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] text-charcoal">
+            Cohesive authorship from <span class="italic text-stoneMuted">first sketch to handover.</span>
+          </h2>
+          <p class="mt-4 text-sm sm:text-[15px] leading-relaxed text-stoneMuted">
+            We approach architecture and interior space as a single continuous language—ensuring structural rhythm, daylight modulation, custom joinery, and tactile furnishings speak in harmony.
+          </p>
+        </div>
+
+        <!-- 4 Services Grid -->
+        <div class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Service 01 -->
+          <article class="service-card reveal-item rounded-2xl border border-charcoal/12 bg-warmWhite p-7 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-3xl text-bronze">01</span>
+                <span class="text-[10px] uppercase tracking-editorial px-3 py-1 rounded-full bg-sandSoft text-charcoal font-medium">
+                  Architectural Design
+                </span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl text-charcoal font-normal mb-3">
+                Private Residences &amp; Spatial Architecture
+              </h3>
+              <p class="text-sm leading-relaxed text-stoneMuted mb-6">
+                Bespoke ground-up villas, courtyard compounds, and architectural extensions engineered for Dubai’s climate, privacy rhythms, and indoor-outdoor living.
+              </p>
+              <ul class="space-y-2 text-xs text-charcoal/85 border-t border-charcoal/10 pt-5">
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>Site analysis, massing &amp; solar shading studies</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>Full architectural drawings, authority coordination &amp; tender</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>Facade stone detailing &amp; landscape integration</li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-4 border-t border-charcoal/10">
+              <a
+                href="#contact"
+                data-prefill-type="Residential Villa Architecture"
+                class="prefill-trigger inline-flex items-center gap-2 text-xs uppercase tracking-wideLabel font-medium text-charcoal hover:text-bronze transition-colors"
+              >
+                <span>Inquire About Architecture</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Service 02 -->
+          <article class="service-card reveal-item rounded-2xl border border-charcoal/12 bg-warmWhite p-7 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-3xl text-bronze">02</span>
+                <span class="text-[10px] uppercase tracking-editorial px-3 py-1 rounded-full bg-sandSoft text-charcoal font-medium">
+                  Interior Architecture
+                </span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl text-charcoal font-normal mb-3">
+                Penthouses, Hospitality &amp; Spatial Flow
+              </h3>
+              <p class="text-sm leading-relaxed text-stoneMuted mb-6">
+                Refined spatial reconfiguration, ceiling architecture, acoustic serenity, and lighting choreography for waterfront penthouses, boutique hotels, and private clubs.
+              </p>
+              <ul class="space-y-2 text-xs text-charcoal/85 border-t border-charcoal/10 pt-5">
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>Spatial planning, circulation &amp; volumetric proportions</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>Architectural lighting scenes &amp; concealed detailing</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>Marble slab selection, book-matching &amp; wall finishes</li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-4 border-t border-charcoal/10">
+              <a
+                href="#contact"
+                data-prefill-type="Penthouse / Interior Architecture"
+                class="prefill-trigger inline-flex items-center gap-2 text-xs uppercase tracking-wideLabel font-medium text-charcoal hover:text-bronze transition-colors"
+              >
+                <span>Inquire About Interiors</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Service 03 -->
+          <article class="service-card reveal-item rounded-2xl border border-charcoal/12 bg-warmWhite p-7 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-3xl text-bronze">03</span>
+                <span class="text-[10px] uppercase tracking-editorial px-3 py-1 rounded-full bg-sandSoft text-charcoal font-medium">
+                  Bespoke Joinery &amp; FF&amp;E
+                </span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl text-charcoal font-normal mb-3">
+                Custom Millwork, Furniture &amp; Art Curation
+              </h3>
+              <p class="text-sm leading-relaxed text-stoneMuted mb-6">
+                One-of-a-kind dining tables, fluted timber cabinetry, bronze consoles, and curated European &amp; regional design pieces tailored to the exact millimeter.
+              </p>
+              <ul class="space-y-2 text-xs text-charcoal/85 border-t border-charcoal/10 pt-5">
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>Shop drawings for bespoke joinery &amp; metalwork</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>FF&amp;E procurement, textiles, rugs &amp; sculptural lighting</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>Artwork placement &amp; styling curation</li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-4 border-t border-charcoal/10">
+              <a
+                href="#contact"
+                data-prefill-type="Bespoke Joinery & FF&E"
+                class="prefill-trigger inline-flex items-center gap-2 text-xs uppercase tracking-wideLabel font-medium text-charcoal hover:text-bronze transition-colors"
+              >
+                <span>Inquire About Joinery &amp; FF&amp;E</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Service 04 -->
+          <article class="service-card reveal-item rounded-2xl border border-charcoal/12 bg-warmWhite p-7 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-3xl text-bronze">04</span>
+                <span class="text-[10px] uppercase tracking-editorial px-3 py-1 rounded-full bg-sandSoft text-charcoal font-medium">
+                  Turnkey Supervision
+                </span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl text-charcoal font-normal mb-3">
+                Site Stewardship &amp; Seamless Handover
+              </h3>
+              <p class="text-sm leading-relaxed text-stoneMuted mb-6">
+                Dedicated site architects and project directors safeguarding craftsmanship, schedule precision, and finish fidelity through to final styling and key handover.
+              </p>
+              <ul class="space-y-2 text-xs text-charcoal/85 border-t border-charcoal/10 pt-5">
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>Weekly site inspections, mock-up approvals &amp; quality logs</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>Contractor coordination &amp; budget transparency</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>White-glove installation &amp; move-in readiness</li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-4 border-t border-charcoal/10">
+              <a
+                href="#contact"
+                data-prefill-type="Hospitality / Commercial Space"
+                class="prefill-trigger inline-flex items-center gap-2 text-xs uppercase tracking-wideLabel font-medium text-charcoal hover:text-bronze transition-colors"
+              >
+                <span>Inquire About Turnkey Delivery</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. CONTACT SECTION — Dubai Design District Studio & Enquiry Form
+         ====================================================================== -->
+    <section id="contact" class="py-24 sm:py-32 px-6 sm:px-10 lg:px-16 bg-sandSoft border-t border-charcoal/10">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal-item pb-10 border-b border-charcoal/12">
+          <span class="text-[11px] uppercase tracking-editorial text-bronze font-semibold block mb-2">
+            04 · Begin a Dialogue
+          </span>
+          <h2 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-normal leading-[1.08] text-charcoal">
+            Visit the atelier or <span class="italic text-stoneMuted">share your brief.</span>
+          </h2>
+        </div>
+
+        <div class="mt-12 lg:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <!-- Left Column: Studio Address, Hours & Direct Contact -->
+          <div class="lg:col-span-5 space-y-8 reveal-item">
+            <p class="text-sm sm:text-[15px] leading-relaxed text-stoneMuted">
+              We take on a selective number of architectural and interior commissions each year to preserve intimate senior-partner involvement. Private consultations are hosted at our studio in Dubai Design District or on site.
+            </p>
+
+            <div class="space-y-6 rounded-2xl bg-warmWhite p-7 sm:p-8 border border-charcoal/10">
+              <div>
+                <span class="text-[10px] uppercase tracking-editorial text-bronze font-semibold block mb-1">
+                  Atelier Address
+                </span>
+                <p class="font-display text-2xl text-charcoal">Building 7, Suite 402</p>
+                <p class="text-sm text-stoneMuted">Dubai Design District (d3), Dubai, UAE</p>
+              </div>
+
+              <div class="border-t border-charcoal/10 pt-5">
+                <span class="text-[10px] uppercase tracking-editorial text-bronze font-semibold block mb-1">
+                  Direct Inquiries
+                </span>
+                <p class="text-sm text-charcoal font-medium">studio@barjeelatelier.ae</p>
+                <p class="text-sm text-stoneMuted mt-0.5">+971 4 550 8290</p>
+              </div>
+
+              <div class="border-t border-charcoal/10 pt-5">
+                <span class="text-[10px] uppercase tracking-editorial text-bronze font-semibold block mb-1">
+                  Studio Hours
+                </span>
+                <p class="text-sm text-stoneMuted">Monday – Friday: 9:00 AM – 6:30 PM GST</p>
+                <p class="text-sm text-stoneMuted">Saturday: By Private Appointment</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Working Project Enquiry Form -->
+          <div class="lg:col-span-7 reveal-item">
+            <div class="rounded-2xl bg-warmWhite p-7 sm:p-10 border border-charcoal/10 shadow-xs">
+              <form id="enquiry-form" novalidate class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <!-- Full Name -->
+                  <div>
+                    <label for="client-name" class="block text-xs uppercase tracking-wideLabel text-charcoal font-medium mb-2">
+                      Full Name <span class="text-bronze">*</span>
+                    </label>
+                    <input
+                      id="client-name"
+                      name="name"
+                      type="text"
+                      required
+                      placeholder="Tariq Al Mansoori"
+                      class="w-full px-4 py-3 rounded-xl bg-warmWhite border border-charcoal/20 text-sm text-charcoal placeholder:text-stoneMuted/60 focus:outline-none focus:border-bronze transition-colors"
+                    />
+                    <p data-error-for="client-name" class="hidden mt-1.5 text-xs text-red-700"></p>
+                  </div>
+
+                  <!-- Email Address -->
+                  <div>
+                    <label for="client-email" class="block text-xs uppercase tracking-wideLabel text-charcoal font-medium mb-2">
+                      Email Address <span class="text-bronze">*</span>
+                    </label>
+                    <input
+                      id="client-email"
+                      name="email"
+                      type="email"
+                      required
+                      placeholder="tariq@example.ae"
+                      class="w-full px-4 py-3 rounded-xl bg-warmWhite border border-charcoal/20 text-sm text-charcoal placeholder:text-stoneMuted/60 focus:outline-none focus:border-bronze transition-colors"
+                    />
+                    <p data-error-for="client-email" class="hidden mt-1.5 text-xs text-red-700"></p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <!-- Project Type -->
+                  <div>
+                    <label for="project-type" class="block text-xs uppercase tracking-wideLabel text-charcoal font-medium mb-2">
+                      Project Type
+                    </label>
+                    <select
+                      id="project-type"
+                      name="projectType"
+                      class="w-full px-4 py-3 rounded-xl bg-warmWhite border border-charcoal/20 text-sm text-charcoal focus:outline-none focus:border-bronze transition-colors"
+                    >
+                      <option value="Residential Villa Architecture">Residential Villa Architecture</option>
+                      <option value="Penthouse / Interior Architecture">Penthouse / Interior Architecture</option>
+                      <option value="Hospitality / Commercial Space">Hospitality / Commercial Space</option>
+                      <option value="Bespoke Joinery & FF&E">Bespoke Joinery &amp; FF&amp;E</option>
+                      <option value="Private Consultation">Private Consultation</option>
+                    </select>
+                  </div>
+
+                  <!-- Estimated Budget Tier -->
+                  <div>
+                    <label for="budget-tier" class="block text-xs uppercase tracking-wideLabel text-charcoal font-medium mb-2">
+                      Estimated Budget (AED)
+                    </label>
+                    <select
+                      id="budget-tier"
+                      name="budgetTier"
+                      class="w-full px-4 py-3 rounded-xl bg-warmWhite border border-charcoal/20 text-sm text-charcoal focus:outline-none focus:border-bronze transition-colors"
+                    >
+                      <option value="AED 1.5M – 3.5M">AED 1.5M – 3.5M</option>
+                      <option value="AED 3.5M – 8M">AED 3.5M – 8M</option>
+                      <option value="AED 8M – 15M">AED 8M – 15M</option>
+                      <option value="AED 15M+ / Flagship">AED 15M+ / Flagship</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Project Brief / Message -->
+                <div>
+                  <label for="project-message" class="block text-xs uppercase tracking-wideLabel text-charcoal font-medium mb-2">
+                    Location, Timeline &amp; Brief <span class="text-bronze">*</span>
+                  </label>
+                  <textarea
+                    id="project-message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Share your plot or property location in Dubai, approximate area, target timeline, and architectural aspirations..."
+                    class="w-full px-4 py-3 rounded-xl bg-warmWhite border border-charcoal/20 text-sm text-charcoal placeholder:text-stoneMuted/60 focus:outline-none focus:border-bronze transition-colors resize-y"
+                  ></textarea>
+                  <p data-error-for="project-message" class="hidden mt-1.5 text-xs text-red-700"></p>
+                </div>
+
+                <!-- Submit Row -->
+                <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <span class="text-xs text-stoneMuted">
+                    Confidentiality assured under studio NDA upon request.
+                  </span>
+                  <button
+                    type="submit"
+                    class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-charcoal text-warmWhite text-xs uppercase tracking-wideLabel font-medium hover:bg-bronze transition-colors duration-300 cursor-pointer"
+                  >
+                    <span>Submit Enquiry</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Confirmation Banner (Hidden until valid submission) -->
+              <div
+                id="form-confirmation"
+                role="status"
+                aria-live="polite"
+                class="hidden mt-6 p-6 rounded-2xl bg-sandSoft border border-bronze/40 text-charcoal"
+              >
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-[10px] uppercase tracking-editorial text-bronzeDark font-semibold mb-1">
+                      Enquiry Received
+                    </p>
+                    <h3 class="font-display text-2xl text-charcoal font-normal">
+                      Thank you, <span id="confirmed-name" class="italic"></span>.
+                    </h3>
+                    <p class="mt-2 text-sm text-stoneMuted leading-relaxed">
+                      Your brief for <strong id="confirmed-type" class="font-medium text-charcoal"></strong> (<span id="confirmed-budget"></span>) has been logged with our Dubai studio directors. We respond to all private inquiries within one business day.
+                    </p>
+                  </div>
+                  <button
+                    id="reset-form-btn"
+                    type="button"
+                    class="text-xs uppercase tracking-wideLabel text-charcoal underline hover:text-bronze shrink-0 cursor-pointer"
+                  >
+                    New Note
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       7. FOOTER
+       ======================================================================== -->
+  <footer class="bg-charcoal text-warmWhite py-14 px-6 sm:px-10 lg:px-16">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-10 border-b border-warmWhite/12">
+        <div>
+          <span class="font-display text-3xl tracking-[0.18em] uppercase block">Barjeel Atelier</span>
+          <p class="text-xs text-warmWhite/65 mt-2 max-w-md leading-relaxed">
+            Architectural &amp; spatial interior design studio crafting calm, tactile environments in Dubai and across the Gulf.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-6 text-xs uppercase tracking-wideLabel text-warmWhite/80">
+          <a href="#home" class="hover:text-sandSoft transition-colors">Home</a>
+          <a href="#about" class="hover:text-sandSoft transition-colors">About</a>
+          <a href="#projects" class="hover:text-sandSoft transition-colors">Projects</a>
+          <a href="#services" class="hover:text-sandSoft transition-colors">Services</a>
+          <a href="#contact" class="hover:text-sandSoft transition-colors">Contact</a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-warmWhite/55">
+        <p>© <span id="copyright-year">2026</span> Barjeel Atelier Architecture &amp; Interiors LLC. All rights reserved.</p>
+        <p class="uppercase tracking-editorial">Dubai Design District · UAE</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       8. PROJECT DETAIL MODAL / LIGHTBOX
+       ======================================================================== -->
+  <div
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-project-title"
+    class="hidden-modal fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-10 bg-charcoal/75 backdrop-blur-xs overflow-y-auto"
+  >
+    <div class="modal-panel relative w-full max-w-4xl rounded-2xl bg-warmWhite text-charcoal shadow-2xl overflow-hidden my-auto border border-charcoal/10">
+      <!-- Close Button -->
+      <button
+        id="modal-close-btn"
+        type="button"
+        aria-label="Close Project Details"
+        class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-warmWhite/95 text-charcoal border border-charcoal/15 flex items-center justify-center hover:bg-charcoal hover:text-warmWhite transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Modal Image -->
+        <div class="lg:col-span-6 bg-sandSoft min-h-[260px] sm:min-h-[340px]">
+          <img
+            id="modal-project-img"
+            src=""
+            alt=""
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <!-- Modal Architectural Dossier -->
+        <div class="lg:col-span-6 p-6 sm:p-8 lg:p-9 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 text-[11px] uppercase tracking-editorial text-bronze font-semibold mb-2">
+              <span id="modal-project-category"></span>
+              <span>·</span>
+              <span id="modal-project-year"></span>
+            </div>
+
+            <h3 id="modal-project-title" class="font-display text-3xl sm:text-4xl text-charcoal font-normal leading-tight"></h3>
+            <p id="modal-project-location" class="text-xs uppercase tracking-wideLabel text-stoneMuted mt-1.5"></p>
+
+            <p id="modal-project-description" class="mt-5 text-sm leading-relaxed text-stoneMuted"></p>
+
+            <!-- Specs Grid -->
+            <div class="mt-6 pt-5 border-t border-charcoal/12 grid grid-cols-2 gap-4 text-xs">
+              <div>
+                <span class="uppercase tracking-wideLabel text-stoneMuted block text-[10px]">Gross Area</span>
+                <span id="modal-project-area" class="text-charcoal font-medium mt-0.5 block"></span>
+              </div>
+              <div>
+                <span class="uppercase tracking-wideLabel text-stoneMuted block text-[10px]">Primary Palette</span>
+                <span id="modal-project-materials" class="text-charcoal font-medium mt-0.5 block"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-charcoal/12 flex flex-wrap items-center justify-between gap-4">
+            <a
+              id="modal-inquire-btn"
+              href="#contact"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-charcoal text-warmWhite text-xs uppercase tracking-wideLabel font-medium hover:bg-bronze transition-colors"
+            >
+              <span>Request Similar Brief</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <div class="flex items-center gap-2">
+              <button
+                id="modal-prev-btn"
+                type="button"
+                aria-label="Previous Project"
+                class="w-9 h-9 rounded-full border border-charcoal/20 flex items-center justify-center text-sm hover:border-charcoal hover:bg-sandSoft transition-colors cursor-pointer"
+              >
+                ←
+              </button>
+              <button
+                id="modal-next-btn"
+                type="button"
+                aria-label="Next Project"
+                class="w-9 h-9 rounded-full border border-charcoal/20 flex items-center justify-center text-sm hover:border-charcoal hover:bg-sandSoft transition-colors cursor-pointer"
+              >
+                →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       9. EMBEDDED VANILLA JAVASCRIPT — State, Filtering, Modal, Scroll & Form
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         A. CURATED DUBAI PORTFOLIO DATA
+         ---------------------------------------------------------------------- */
+      const PROJECTS = [
+        {
+          id: 'al-barari-courtyard-villa',
+          title: 'Raml Courtyard Residence',
+          category: 'Residential',
+          location: 'Al Barari, Dubai',
+          year: '2025',
+          area: '11,400 sq. ft.',
+          materials: 'Honed Travertine, Brushed Bronze, Smoked Oak',
+          image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85',
+          fallback: 'https://placehold.co/900x1100/EAE3D7/1A1918?text=Raml+Courtyard+Residence',
+          summary:
+            'Organized around a shaded central reflecting court and deep cantilevered eaves, this private residence filters bright desert sunlight into calm shifting shadows across living pavilions.'
+        },
+        {
+          id: 'palm-jumeirah-sky-penthouse',
+          title: 'Jumeirah Horizon Penthouse',
+          category: 'Penthouses',
+          location: 'Palm Jumeirah, Dubai',
+          year: '2025',
+          area: '7,850 sq. ft.',
+          materials: 'Roman Vein-Cut Limestone, Warm Plaster, Bouclé',
+          image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85',
+          fallback: 'https://placehold.co/900x1100/EAE3D7/1A1918?text=Jumeirah+Horizon+Penthouse',
+          summary:
+            'A serene coastal sky home framing panoramic Arabian Gulf views through low-iron glazing, paired with bespoke curved joinery and tactile sand-toned stone floors.'
+        },
+        {
+          id: 'difc-private-members-salon',
+          title: 'Gate & Stone Salon',
+          category: 'Hospitality',
+          location: 'DIFC, Dubai',
+          year: '2024',
+          area: '5,200 sq. ft.',
+          materials: 'Pietra Grey Marble, Aged Brass, Acoustic Linen',
+          image: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=85',
+          fallback: 'https://placehold.co/900x1100/EAE3D7/1A1918?text=Gate+and+Stone+Salon',
+          summary:
+            'An intimate private dining and lounge sanctuary within Dubai’s financial district, balancing warm architectural lighting, sculptural stone counters, and hushed acoustics.'
+        },
+        {
+          id: 'emirates-hills-pavilion',
+          title: 'Wadi Sanctuary House',
+          category: 'Residential',
+          location: 'Emirates Hills, Dubai',
+          year: '2024',
+          area: '14,200 sq. ft.',
+          materials: 'Limestone Cladding, Teak Louvers, Raw Linen',
+          image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=85',
+          fallback: 'https://placehold.co/900x1100/EAE3D7/1A1918?text=Wadi+Sanctuary+House',
+          summary:
+            'Designed for multi-generational gathering and quiet retreat, featuring operable timber brise-soleil screens, seamless limestone terraces, and tranquil water channels.'
+        },
+        {
+          id: 'downtown-gallery-headquarters',
+          title: 'Noor Spatial Studio',
+          category: 'Commercial',
+          location: 'Downtown Dubai',
+          year: '2024',
+          area: '6,400 sq. ft.',
+          materials: 'Limewash Walls, Anodized Bronze, Terrazzo',
+          image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85',
+          fallback: 'https://placehold.co/900x1100/EAE3D7/1A1918?text=Noor+Spatial+Studio',
+          summary:
+            'A refined creative workspace and private client viewing gallery where diffused overhead daylight illuminates architectural models, material samples, and collaborative tables.'
+        },
+        {
+          id: 'dubai-harbour-duplex',
+          title: 'Sadaf Waterfront Duplex',
+          category: 'Penthouses',
+          location: 'Dubai Harbour, Dubai',
+          year: '2025',
+          area: '6,900 sq. ft.',
+          materials: 'Crema Marfil Marble, Brushed Walnut, Silk Weaves',
+          image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=85',
+          fallback: 'https://placehold.co/900x1100/EAE3D7/1A1918?text=Sadaf+Waterfront+Duplex',
+          summary:
+            'Double-height living volumes linked by a sculptural stone-and-bronze stair, offering uninterrupted marina vistas and tailored private suites.'
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         B. DOM REFERENCES & STATE
+         ---------------------------------------------------------------------- */
+      const header = document.getElementById('site-header');
+      const mobileMenuOpenBtn = document.getElementById('mobile-menu-open');
+      const mobileMenuCloseBtn = document.getElementById('mobile-menu-close');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const mobileBackdrop = document.getElementById('mobile-backdrop');
+
+      const projectsGrid = document.getElementById('projects-grid');
+      const projectCountLabel = document.getElementById('project-count-label');
+      const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+
+      const modal = document.getElementById('project-modal');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalPrevBtn = document.getElementById('modal-prev-btn');
+      const modalNextBtn = document.getElementById('modal-next-btn');
+      const modalImg = document.getElementById('modal-project-img');
+      const modalCategory = document.getElementById('modal-project-category');
+      const modalYear = document.getElementById('modal-project-year');
+      const modalTitle = document.getElementById('modal-project-title');
+      const modalLocation = document.getElementById('modal-project-location');
+      const modalDescription = document.getElementById('modal-project-description');
+      const modalArea = document.getElementById('modal-project-area');
+      const modalMaterials = document.getElementById('modal-project-materials');
+      const modalInquireBtn = document.getElementById('modal-inquire-btn');
+
+      const enquiryForm = document.getElementById('enquiry-form');
+      const formConfirmation = document.getElementById('form-confirmation');
+      const resetFormBtn = document.getElementById('reset-form-btn');
+      const projectTypeSelect = document.getElementById('project-type');
+
+      let activeCategory = 'All';
+      let currentFilteredProjects = [...PROJECTS];
+      let activeModalIndex = 0;
+
+      /* ----------------------------------------------------------------------
+         C. HEADER SCROLL STATE & ACTIVE NAV HIGHLIGHT
+         ---------------------------------------------------------------------- */
+      function updateHeaderAppearance() {
+        if (!header) return;
+        const isScrolled = window.scrollY > 48;
+        if (isScrolled) {
+          header.classList.add('scrolled');
+          header.classList.remove('text-warmWhite');
+          header.classList.add('text-charcoal');
+        } else {
+          header.classList.remove('scrolled');
+          header.classList.add('text-warmWhite');
+          header.classList.remove('text-charcoal');
+        }
+      }
+
+      window.addEventListener('scroll', updateHeaderAppearance, { passive: true });
+      updateHeaderAppearance();
+
+      /* ----------------------------------------------------------------------
+         D. MOBILE DRAWER NAVIGATION
+         ---------------------------------------------------------------------- */
+      function openMobileMenu() {
+        if (!mobileDrawer || !mobileBackdrop || !mobileMenuOpenBtn) return;
+        mobileDrawer.classList.remove('closed');
+        mobileDrawer.classList.add('open');
+        mobileBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+        mobileBackdrop.classList.add('opacity-100', 'pointer-events-auto');
+        mobileMenuOpenBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMobileMenu() {
+        if (!mobileDrawer || !mobileBackdrop || !mobileMenuOpenBtn) return;
+        mobileDrawer.classList.remove('open');
+        mobileDrawer.classList.add('closed');
+        mobileBackdrop.classList.remove('opacity-100', 'pointer-events-auto');
+        mobileBackdrop.classList.add('opacity-0', 'pointer-events-none');
+        mobileMenuOpenBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      if (mobileMenuOpenBtn) mobileMenuOpenBtn.addEventListener('click', openMobileMenu);
+      if (mobileMenuCloseBtn) mobileMenuCloseBtn.addEventListener('click', closeMobileMenu);
+      if (mobileBackdrop) mobileBackdrop.addEventListener('click', closeMobileMenu);
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          closeMobileMenu();
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         E. PROJECTS RENDERING & CATEGORY FILTERING
+         ---------------------------------------------------------------------- */
+      function renderProjects(category) {
+        activeCategory = category;
+        currentFilteredProjects =
+          category === 'All'
+            ? [...PROJECTS]
+            : PROJECTS.filter((item) => item.category === category);
+
+        if (projectCountLabel) {
+          const count = currentFilteredProjects.length;
+          const noun = count === 1 ? 'Commission' : 'Commissions';
+          projectCountLabel.textContent =
+            category === 'All'
+              ? `Showing ${count} Curated ${noun}`
+              : `Showing ${count} ${category} ${noun}`;
+        }
+
+        if (!projectsGrid) return;
+        projectsGrid.innerHTML = '';
+
+        currentFilteredProjects.forEach((project, idx) => {
+          const card = document.createElement('article');
+          card.className =
+            'project-card group cursor-pointer rounded-2xl overflow-hidden bg-warmWhite border border-charcoal/10 flex flex-col justify-between shadow-xs';
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', `Inspect ${project.title} in ${project.location}`);
+
+          card.innerHTML = `
+            <div class="relative aspect-[4/3] overflow-hidden bg-sandDeep">
+              <img
+                src="${project.image}"
+                alt="${project.title} — ${project.location}"
+                onerror="this.onerror=null;this.src='${project.fallback}';"
+                class="project-img w-full h-full object-cover"
+              />
+              <div class="project-overlay opacity-0 absolute inset-0 bg-charcoal/35 flex items-end p-5">
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-warmWhite text-charcoal text-[11px] uppercase tracking-wideLabel font-medium">
+                  <span>View Dossier</span>
+                  <span aria-hidden="true">↗</span>
+                </span>
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-[10px] uppercase tracking-editorial text-bronze font-semibold mb-2">
+                  <span>${project.category}</span>
+                  <span class="text-stoneMuted font-normal">${project.year}</span>
+                </div>
+                <h3 class="font-display text-2xl text-charcoal font-normal group-hover:text-bronze transition-colors">
+                  ${project.title}
+                </h3>
+                <p class="text-xs uppercase tracking-wideLabel text-stoneMuted mt-1">
+                  ${project.location}
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-charcoal/10 flex items-center justify-between text-xs text-stoneMuted">
+                <span>${project.area}</span>
+                <span class="text-charcoal font-medium group-hover:translate-x-0.5 transition-transform">Explore →</span>
+              </div>
+            </div>
+          `;
+
+          const openHandler = () => openProjectModal(idx);
+          card.addEventListener('click', openHandler);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openHandler();
+            }
+          });
+
+          projectsGrid.appendChild(card);
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selectedCategory = btn.getAttribute('data-filter') || 'All';
+          filterButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderProjects(selectedCategory);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         F. PROJECT DETAIL MODAL / LIGHTBOX
+         ---------------------------------------------------------------------- */
+      function populateModal(index) {
+        if (!currentFilteredProjects.length) return;
+        activeModalIndex = (index + currentFilteredProjects.length) % currentFilteredProjects.length;
+        const proj = currentFilteredProjects[activeModalIndex];
+
+        if (modalImg) {
+          modalImg.src = proj.image;
+          modalImg.alt = `${proj.title} in ${proj.location}`;
+          modalImg.onerror = function () {
+            this.onerror = null;
+            this.src = proj.fallback;
+          };
+        }
+        if (modalCategory) modalCategory.textContent = proj.category;
+        if (modalYear) modalYear.textContent = proj.year;
+        if (modalTitle) modalTitle.textContent = proj.title;
+        if (modalLocation) modalLocation.textContent = proj.location;
+        if (modalDescription) modalDescription.textContent = proj.summary;
+        if (modalArea) modalArea.textContent = proj.area;
+        if (modalMaterials) modalMaterials.textContent = proj.materials;
+
+        if (modalInquireBtn) {
+          modalInquireBtn.onclick = () => {
+            closeProjectModal();
+            prefillProjectType(
+              proj.category === 'Residential'
+                ? 'Residential Villa Architecture'
+                : proj.category === 'Penthouses'
+                ? 'Penthouse / Interior Architecture'
+                : proj.category === 'Hospitality'
+                ? 'Hospitality / Commercial Space'
+                : 'Private Consultation'
+            );
+          };
+        }
+      }
+
+      function openProjectModal(index) {
+        populateModal(index);
+        if (!modal) return;
+        modal.classList.remove('hidden-modal');
+        modal.classList.add('visible-modal');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeProjectModal() {
+        if (!modal) return;
+        modal.classList.remove('visible-modal');
+        modal.classList.add('hidden-modal');
+        document.body.style.overflow = '';
+      }
+
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeProjectModal);
+      if (modalPrevBtn) {
+        modalPrevBtn.addEventListener('click', () => populateModal(activeModalIndex - 1));
+      }
+      if (modalNextBtn) {
+        modalNextBtn.addEventListener('click', () => populateModal(activeModalIndex + 1));
+      }
+
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeProjectModal();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (!modal || !modal.classList.contains('visible-modal')) return;
+        if (e.key === 'Escape') closeProjectModal();
+        if (e.key === 'ArrowLeft') populateModal(activeModalIndex - 1);
+        if (e.key === 'ArrowRight') populateModal(activeModalIndex + 1);
+      });
+
+      /* ----------------------------------------------------------------------
+         G. SERVICE & CTA PREFILL INTO CONTACT FORM
+         ---------------------------------------------------------------------- */
+      function prefillProjectType(typeValue) {
+        if (!projectTypeSelect || !typeValue) return;
+        const matchingOption = Array.from(projectTypeSelect.options).find(
+          (opt) => opt.value === typeValue
+        );
+        if (matchingOption) {
+          projectTypeSelect.value = matchingOption.value;
+        }
+      }
+
+      document.querySelectorAll('.prefill-trigger').forEach((el) => {
+        el.addEventListener('click', () => {
+          const typeVal = el.getAttribute('data-prefill-type');
+          prefillProjectType(typeVal);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         H. SCROLL REVEAL ANIMATIONS (INTERSECTION OBSERVER)
+         ---------------------------------------------------------------------- */
+      function initScrollReveal() {
+        const revealEls = document.querySelectorAll('.reveal-item');
+        if (!revealEls.length) return;
+
+        if (!('IntersectionObserver' in window)) {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+          }
+        );
+
+        revealEls.forEach((el) => observer.observe(el));
+      }
+
+      /* ----------------------------------------------------------------------
+         I. CONTACT ENQUIRY FORM VALIDATION & SUBMISSION STATE
+         ---------------------------------------------------------------------- */
+      function setFieldError(inputEl, message) {
+        if (!inputEl) return;
+        const errorEl = document.querySelector(`[data-error-for="${inputEl.id}"]`);
+        if (message) {
+          inputEl.classList.add('border-red-600');
+          inputEl.classList.remove('border-charcoal/20');
+          if (errorEl) {
+            errorEl.textContent = message;
+            errorEl.classList.remove('hidden');
+          }
+        } else {
+          inputEl.classList.remove('border-red-600');
+          inputEl.classList.add('border-charcoal/20');
+          if (errorEl) {
+            errorEl.textContent = '';
+            errorEl.classList.add('hidden');
+          }
+        }
+      }
+
+      if (enquiryForm) {
+        const nameInput = document.getElementById('client-name');
+        const emailInput = document.getElementById('client-email');
+        const budgetSelect = document.getElementById('budget-tier');
+        const messageInput = document.getElementById('project-message');
+
+        [nameInput, emailInput, messageInput].forEach((field) => {
+          if (!field) return;
+          field.addEventListener('input', () => setFieldError(field, ''));
+        });
+
+        enquiryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          let isValid = true;
+
+          const nameVal = nameInput ? nameInput.value.trim() : '';
+          const emailVal = emailInput ? emailInput.value.trim() : '';
+          const messageVal = messageInput ? messageInput.value.trim() : '';
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          if (!nameVal || nameVal.length < 2) {
+            setFieldError(nameInput, 'Please enter your full name.');
+            isValid = false;
+          } else {
+            setFieldError(nameInput, '');
+          }
+
+          if (!emailVal || !emailPattern.test(emailVal)) {
+            setFieldError(emailInput, 'Please enter a valid email address.');
+            isValid = false;
+          } else {
+            setFieldError(emailInput, '');
+          }
+
+          if (!messageVal || messageVal.length < 10) {
+            setFieldError(messageInput, 'Please share a brief overview of your project and location.');
+            isValid = false;
+          } else {
+            setFieldError(messageInput, '');
+          }
+
+          if (!isValid) return;
+
+          const confirmedName = document.getElementById('confirmed-name');
+          const confirmedType = document.getElementById('confirmed-type');
+          const confirmedBudget = document.getElementById('confirmed-budget');
+
+          if (confirmedName) confirmedName.textContent = nameVal;
+          if (confirmedType && projectTypeSelect) confirmedType.textContent = projectTypeSelect.value;
+          if (confirmedBudget && budgetSelect) confirmedBudget.textContent = budgetSelect.value;
+
+          enquiryForm.classList.add('hidden');
+          if (formConfirmation) formConfirmation.classList.remove('hidden');
+        });
+      }
+
+      if (resetFormBtn && enquiryForm && formConfirmation) {
+        resetFormBtn.addEventListener('click', () => {
+          enquiryForm.reset();
+          formConfirmation.classList.add('hidden');
+          enquiryForm.classList.remove('hidden');
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         J. INITIALIZATION
+         ---------------------------------------------------------------------- */
+      const yearEl = document.getElementById('copyright-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      renderProjects('All');
+      initScrollReveal();
+    })();
+  </script>
+</body>
+</html>
